@@ -1,36 +1,273 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔐 Next.js Authentication System
 
-## Getting Started
+A complete authentication system built with **Next.js 15**, **MongoDB**, **JWT**, and **TypeScript**. This project demonstrates a secure authentication flow including user registration, email verification, login, protected routes using middleware, profile management, and logout.
 
-First, run the development server:
+---
+
+## ✨ Features
+
+- 🔐 User Registration
+- 📧 Email Verification
+- 🔑 Secure Login
+- 🍪 JWT Authentication with HTTP-Only Cookies
+- 👤 User Profile
+- 🚪 Logout
+- 🛡️ Protected Routes using Middleware
+- ⚡ App Router (Next.js 15)
+- 🎨 Modern UI with Tailwind CSS
+- 📦 MongoDB Database Integration
+- 🔒 Password Hashing using bcryptjs
+
+---
+
+## 🛠️ Tech Stack
+
+- Next.js 15 (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- MongoDB
+- Mongoose
+- JWT (jsonwebtoken)
+- bcryptjs
+- Axios
+- React Hot Toast
+- Nodemailer / Mailtrap (Email Verification)
+
+---
+
+## 📂 Project Structure
+
+```
+app
+│
+├── api
+│   └── users
+│       ├── signup
+│       ├── login
+│       ├── logout
+│       ├── me
+│       └── verifyemail
+│
+├── login
+├── signup
+├── profile
+├── verifyemail
+│
+middleware.ts
+
+database
+helpers
+models
+```
+
+---
+
+## 🚀 Installation
+
+Clone the repository
+
+```bash
+git clone <repository-url>
+```
+
+Move into the project folder
+
+```bash
+cd project-name
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ⚙️ Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Create a **.env** file in the root directory.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+MONGO_URI=your_mongodb_connection_string
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+TOKEN_SECRET=your_jwt_secret
 
-## Deploy on Vercel
+DOMAIN=http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+MAILTRAP_HOST=your_host
+MAILTRAP_PORT=your_port
+MAILTRAP_USER=your_username
+MAILTRAP_PASS=your_password
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🔐 Authentication Flow
+
+```
+User Signup
+      │
+      ▼
+Password Hashing
+      │
+      ▼
+Save User
+      │
+      ▼
+Verification Email
+      │
+      ▼
+Verify Email
+      │
+      ▼
+Login
+      │
+      ▼
+JWT Cookie
+      │
+      ▼
+Middleware
+      │
+      ▼
+Protected Pages
+```
+
+---
+
+## 📌 API Routes
+
+### Signup
+
+```
+POST /api/users/signup
+```
+
+Registers a new user.
+
+---
+
+### Verify Email
+
+```
+POST /api/users/verifyemail
+```
+
+Verifies the user's email.
+
+---
+
+### Login
+
+```
+POST /api/users/login
+```
+
+Authenticates the user and stores a JWT inside an HTTP-only cookie.
+
+---
+
+### Current User
+
+```
+GET /api/users/me
+```
+
+Returns the currently authenticated user's information.
+
+---
+
+### Logout
+
+```
+GET /api/users/logout
+```
+
+Removes the authentication cookie.
+
+---
+
+## 🛡️ Middleware
+
+Protected routes are handled using **Next.js Middleware**.
+
+### Public Routes
+
+- /
+- /login
+- /signup
+- /verifyemail
+
+### Protected Routes
+
+- /profile
+
+If an authenticated user visits Login or Signup, they are redirected to the Profile page.
+
+If an unauthenticated user visits a protected route, they are redirected to the Login page.
+
+---
+
+## 📸 Screens
+
+- Home Page
+- Signup
+- Login
+- Email Verification
+- Profile
+
+---
+
+## 📖 Learning Outcomes
+
+This project covers:
+
+- Next.js App Router
+- API Routes
+- MongoDB with Mongoose
+- JWT Authentication
+- Password Hashing
+- Email Verification
+- Middleware
+- Cookies
+- Route Protection
+- Environment Variables
+- React Hooks
+- Axios
+
+---
+
+## 👨‍💻 Author
+
+**Muhammad Ahmad Naveed**
+
+GitHub
+
+https://github.com/Ahmadnaveedofficial
+
+LinkedIn
+
+https://www.linkedin.com/in/ahmad-naveed-7b539521a/
+
+Portfolio
+
+https://ahmadnaveed.vercel.app/
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, consider giving it a ⭐ on GitHub.
